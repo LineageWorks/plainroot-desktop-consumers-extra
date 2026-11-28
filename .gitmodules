@@ -1,0 +1,4 @@
+[submodule "plainroot-billiards"]
+	path = plainroot-billiards
+	url = git@github.com:LineageWorks/plainroot-billiards.git
+	branch = main
