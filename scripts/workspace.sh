@@ -100,6 +100,19 @@ stage_all() {
     meson install -C "$API_BUILD_ROOT/$project" --no-rebuild --destdir "$STAGE_ROOT"
   done
   meson install -C "$BUILD_ROOT/plainroot-billiards" --no-rebuild --destdir "$STAGE_ROOT"
+  local art_root art_build_root art_stage_script
+  art_root="${PLAINROOT_ART_ROOT:-$ROOT_DIR/../plainroot-art}"
+  [[ "$art_root" == /* ]] || art_root="$ROOT_DIR/$art_root"
+  art_root="$(realpath -m -- "$art_root")"
+  if [[ -f "$art_root/meson.build" ]]; then
+    art_stage_script="$(plainroot_shared_script "$ROOT_DIR" bin/stage-plainroot-art-icons)"
+    art_build_root="${PLAINROOT_ART_BUILD_ROOT:-$BUILD_ROOT/plainroot-art}"
+    [[ "$art_build_root" == /* ]] || art_build_root="$ROOT_DIR/$art_build_root"
+    art_build_root="$(realpath -m -- "$art_build_root")"
+    "$art_stage_script" "$art_root" "$art_build_root" "$STAGE_ROOT" "$PREFIX" "$BUILD_TYPE"
+  else
+    printf '==> plainroot-art checkout not found; skipping optional staged icon themes (%s)\n' "$art_root"
+  fi
 }
 
 build_project() {
