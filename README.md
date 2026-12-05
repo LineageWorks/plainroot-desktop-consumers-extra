@@ -8,7 +8,7 @@ large, extensible widget compositions.
 Clone this root and its app repositories with:
 
 ```sh
-git clone --recurse-submodules git@github.com:LineageWorks/plainroot-desktop-consumers-extra.git
+git clone --recurse-submodules https://github.com/LineageWorks/plainroot-desktop-consumers-extra.git
 cd plainroot-desktop-consumers-extra
 ```
 
@@ -31,3 +31,8 @@ outputs under this root. It does not install libraries on the host. Set
 `PLAINROOT_REBUILD=0` to reuse a configured build tree. `PLAINROOT_BUILD_ROOT`,
 `PLAINROOT_API_ROOT`, `PLAINROOT_API_BUILD_ROOT`, `PLAINROOT_BUILD_TYPE`,
 `PLAINROOT_BUILD_JOBS`, and `PLAINROOT_STAGE_ROOT` can override defaults.
+
+## License
+
+The workspace scripts, build files, and accompanying workspace documentation are
+licensed under the [MIT License](LICENSE). Each component retains its own license.
