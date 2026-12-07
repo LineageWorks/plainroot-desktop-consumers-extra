@@ -47,7 +47,10 @@ ensure_api_build() {
 configure_billiards() {
   local project_dir="$ROOT_DIR/plainroot-billiards" build_dir="$BUILD_ROOT/plainroot-billiards"
   local dependency workspace_project pc_file dependency_info expected_build_dir
-  local -a dependencies=() meson_args=(--prefix "$PREFIX" --buildtype "$BUILD_TYPE" --pkg-config-path "$LOCAL_PKGCONFIG_PATH")
+  local -a dependencies=() meson_args=(
+    --prefix "$PREFIX" --buildtype "$BUILD_TYPE" --pkg-config-path "$LOCAL_PKGCONFIG_PATH"
+    "-Dbuild_tests=$BUILD_TESTS"
+  )
   mapfile -t dependencies < <(sed -nE "s/.*dependency\\(['\"](plainroot-[[:alnum:]-]+)['\"].*/\\1/p" "$project_dir/meson.build" | sort -u)
   for dependency in "${dependencies[@]}"; do
     workspace_project="$dependency"
@@ -59,9 +62,6 @@ configure_billiards() {
     pc_file="$API_BUILD_ROOT/$workspace_project/meson-uninstalled/$dependency-uninstalled.pc"
     [[ -f "$pc_file" ]] || { printf 'error: Billiards dependency %s is not built: %s\n' "$dependency" "$pc_file" >&2; exit 1; }
   done
-  if [[ -f "$project_dir/meson.options" ]] && grep -q "^option('build_tests'," "$project_dir/meson.options"; then
-    meson_args+=("-Dbuild_tests=$BUILD_TESTS")
-  fi
   printf '\n==> Configure and build plainroot-billiards\n'
   plainroot_meson_configure "$project_dir" "$build_dir" "${meson_args[@]}"
   meson compile -C "$build_dir" -j "$JOBS"
@@ -127,6 +127,6 @@ case "$ACTION" in
   build-project) build_project "$PROJECT_ARG" ;;
   test)
     prepare_build
-    env LD_LIBRARY_PATH="$(workspace_library_path "$BUILD_ROOT")" meson test --no-rebuild -C "$BUILD_ROOT/plainroot-billiards" --print-errorlogs ;;
+    env LD_LIBRARY_PATH="$(workspace_library_path "$BUILD_ROOT")" meson test -C "$BUILD_ROOT/plainroot-billiards" --print-errorlogs ;;
   stage) stage_all ;;
 esac
