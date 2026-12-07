@@ -5,3 +5,4 @@
 - Establish the first versioned Extra Consumers aggregate with Billiards Manager.
 - Include Plainroot icon themes in the staged prefix. Billiards retains its
   configurable keyboard shortcuts and transactional reload.
+- Billiards uses Toolkit Shortcut Config to load existing shortcuts.

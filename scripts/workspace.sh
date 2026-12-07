@@ -53,7 +53,7 @@ configure_billiards() {
     workspace_project="$dependency"
     case "$dependency" in
       plainroot-source) workspace_project=plainroot-core ;;
-      plainroot-toolkit-lua|plainroot-toolkit-graph-view) workspace_project=plainroot-toolkit ;;
+      plainroot-toolkit-lua|plainroot-toolkit-graph-view|plainroot-toolkit-shortcut-config) workspace_project=plainroot-toolkit ;;
       plainroot-storage-client|plainroot-storage-network-client) workspace_project=plainroot-storage ;;
     esac
     pc_file="$API_BUILD_ROOT/$workspace_project/meson-uninstalled/$dependency-uninstalled.pc"
@@ -70,7 +70,7 @@ configure_billiards() {
     workspace_project="$dependency"
     case "$dependency" in
       plainroot-source) workspace_project=plainroot-core ;;
-      plainroot-toolkit-lua|plainroot-toolkit-graph-view) workspace_project=plainroot-toolkit ;;
+      plainroot-toolkit-lua|plainroot-toolkit-graph-view|plainroot-toolkit-shortcut-config) workspace_project=plainroot-toolkit ;;
       plainroot-storage-client|plainroot-storage-network-client) workspace_project=plainroot-storage ;;
     esac
     expected_build_dir="$(cd -- "$API_BUILD_ROOT/$workspace_project" && pwd -P)"
