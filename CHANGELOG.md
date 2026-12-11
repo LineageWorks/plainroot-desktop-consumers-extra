@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep Billiards runnable when its packaged prefix is relocated.
+
 ## 0.1.0
 
 - Establish the first versioned Extra Consumers aggregate with Billiards Manager.
