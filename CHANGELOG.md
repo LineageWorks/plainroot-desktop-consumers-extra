@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Establish the first versioned Extra Consumers aggregate with Billiards Manager.
 - Include Plainroot icon themes in the staged prefix. Billiards retains its
